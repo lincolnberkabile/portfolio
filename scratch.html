@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lincoln's Golf Page</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <div class="site-nav">
+    <a href="index.html">← Back to Portfolio</a>
+    <a href="app.html">Idea Generator</a>
+    <a href="#basics">Golf Basics</a>
+    <a href="#courses">Top Courses</a>
+    <a href="#tips">Tips</a>
+    <a href="#stats">Stats</a>
+  </div>
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <h1>⛳ The Game of Golf</h1>
+    <p>A passion for the fairways, the greens, and everything in between.</p>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- INTRO -->
+    <h2>Why Golf?</h2>
+    <p>
+      Golf is more than just a sport — it's a mental challenge, a test of patience, and one of the most rewarding games you can play. 
+      Having worked at Hobble Creek Golf Course and TopGolf, I've seen firsthand how the game brings people together across all ages 
+      and skill levels. Whether you're a beginner just learning to grip a club or a seasoned player chasing a scratch handicap, 
+      golf has something to offer everyone.
+    </p>
+    <p>
+      There's nothing quite like a quiet morning on the course, the smell of fresh-cut grass, and the satisfying crack of a 
+      well-struck iron. This page is my tribute to the sport I love.
+    </p>
+
+    <!-- IMAGE -->
+    <img class="golf-img" src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?w=900&q=80" alt="Golf course at sunrise" />
+
+    <!-- ON-PAGE ANCHOR TARGET -->
+    <h2 id="basics">Golf Basics</h2>
+    <p>
+      New to golf? Here's a quick overview of how the game works and what you need to get started.
+      <a class="anchor-link" href="#tips">Jump to tips for beginners ↓</a>
+    </p>
+
+    <!-- NESTED LIST: ordered list with unordered list inside (required element) -->
+    <ol>
+      <li>The Objective
+        <ul>
+          <li>Get the ball into the hole in as few strokes as possible</li>
+          <li>Each hole has a "par" — the expected number of strokes for a skilled golfer</li>
+          <li>A full round is 18 holes; a short round is 9 holes</li>
+        </ul>
+      </li>
+      <li>The Equipment
+        <ul>
+          <li>You're allowed up to 14 clubs in your bag</li>
+          <li>Common clubs: driver, irons (3–9), wedges, and a putter</li>
+          <li>Golf balls, tees, and a glove round out the basics</li>
+        </ul>
+      </li>
+      <li>Scoring Terms
+        <ul>
+          <li><strong>Birdie:</strong> one stroke under par</li>
+          <li><strong>Eagle:</strong> two strokes under par</li>
+          <li><strong>Bogey:</strong> one stroke over par</li>
+          <li><strong>Par:</strong> right on target</li>
+        </ul>
+      </li>
+      <li>Etiquette on the Course
+        <ul>
+          <li>Stay quiet when others are hitting</li>
+          <li>Replace your divots and fix ball marks on the green</li>
+          <li>Keep pace with the group in front of you</li>
+          <li>Rake sand bunkers after you exit them</li>
+        </ul>
+      </li>
+    </ol>
+
+    <!-- YOUTUBE VIDEO -->
+    <h2 id="courses">Top Golf Courses in Utah</h2>
+    <p>
+      Utah is home to some incredibly scenic golf courses. From mountain views to red rock backdrops, 
+      the state has a course for every type of golfer. Check out Hobble Creek Golf Course — where I worked — 
+      nestled in a beautiful canyon in Springville.
+    </p>
+
+    <div class="video-wrapper">
+      <iframe 
+        src="https://www.youtube.com/embed/oBFQrQHGHqE" 
+        title="Beautiful Golf Courses in Utah"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <!-- TIPS SECTION (anchor destination) -->
+    <h2 id="tips">Tips for Beginners</h2>
+    <p>
+      After working at a golf course and spending time around the game, here are the most important things 
+      I'd tell any new golfer:
+    </p>
+    <ol>
+      <li>Start with lessons
+        <ul>
+          <li>A few lessons from a pro will save you years of bad habits</li>
+          <li>Most courses offer beginner clinics at low cost</li>
+        </ul>
+      </li>
+      <li>Don't obsess over distance
+        <ul>
+          <li>Accuracy beats power every time for beginners</li>
+          <li>Focus on making clean contact first</li>
+        </ul>
+      </li>
+      <li>Play the right tees
+        <ul>
+          <li>Use the forward tees when you're starting out — no shame in it</li>
+          <li>Shorter courses = more fun = faster improvement</li>
+        </ul>
+      </li>
+      <li>Learn the rules and etiquette early
+        <ul>
+          <li>Golf has a strong culture of respect and honesty</li>
+          <li>Knowing basic rules prevents awkward situations on the course</li>
+        </ul>
+      </li>
+    </ol>
+
+    <!-- SECOND IMAGE -->
+    <img class="golf-img" src="https://images.unsplash.com/photo-1591491719565-9c8a8a5e2481?w=900&q=80" alt="Golfer mid-swing on a beautiful course" />
+
+    <!-- TABLEAU SECTION -->
+    <h2 id="stats">Golf Stats & Data</h2>
+    <p>
+      Golf is a data-rich sport. PGA Tour players track everything from strokes gained to driving accuracy. 
+      Below is an interactive Tableau visualization exploring golf performance data — hover over and interact with it!
+    </p>
+
+    <div class="tableau-wrapper">
+      <div class='tableauPlaceholder' id='viz1781813241659' style='position: relative'><noscript><a href='#'><img alt='TPC Sawgrass ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;TP&#47;TPCSawgrassGolfCourse&#47;TPCSawgrass&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='TPCSawgrassGolfCourse&#47;TPCSawgrass' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;TP&#47;TPCSawgrassGolfCourse&#47;TPCSawgrass&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>
+    </div>
+
+    <p style="font-size: 0.85rem; text-align: center; color: #888;">
+      ↑ Interactive Tableau visualization. Click and hover to explore the data.
+    </p>
+
+    <p>
+      Want to explore more golf data on your own? Visit 
+      <a class="anchor-link" href="https://public.tableau.com" target="_blank">Tableau Public</a> 
+      for thousands of free interactive visualizations on every topic imaginable.
+    </p>
+
+  </div><!-- end main-content -->
+
+  <!-- FOOTER -->
+  <div class="page-footer">
+    <p>
+      Made by Lincoln Berkabile &nbsp;|&nbsp;
+      <a href="index.html">Portfolio</a> &nbsp;|&nbsp;
+      <a href="app.html">Idea Generator</a>
+    </p>
+  </div>
+
+  <!-- Tableau JS -->
+  <script type='text/javascript'>
+    var divElement = document.getElementById('viz1781813241659');
+    var vizElement = divElement.getElementsByTagName('object')[0];
+    vizElement.style.width = '100%';
+    vizElement.style.height = '1027px';
+    var scriptElement = document.createElement('script');
+    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+    vizElement.parentNode.insertBefore(scriptElement, vizElement);
+  </script>
+
+</body>
+</html>

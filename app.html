@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Idea Generator</title>
+  <style>
+    :root {
+      --green: #2d5a27;
+      --gold: #c8a84b;
+      --cream: #f9f6f0;
+      --dark: #1a1a1a;
+      --gray: #6b7280;
+      --light: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, var(--green) 0%, #1a3a16 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .back-link {
+      align-self: flex-start;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--gold); }
+
+    .card {
+      background: var(--light);
+      border-radius: 20px;
+      padding: 48px 40px;
+      max-width: 680px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--green);
+      color: var(--gold);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: var(--dark);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      color: var(--gray);
+      font-size: 1rem;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 6px;
+      display: block;
+      letter-spacing: 0.3px;
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      color: var(--dark);
+      background: var(--cream);
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+
+    select:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: var(--green);
+    }
+
+    .select-wrapper {
+      position: relative;
+    }
+    .select-wrapper::after {
+      content: '▾';
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray);
+      pointer-events: none;
+    }
+
+    button {
+      width: 100%;
+      background: var(--green);
+      color: white;
+      border: none;
+      padding: 15px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      letter-spacing: 0.5px;
+    }
+
+    button:hover { background: #1a3a16; }
+    button:active { transform: scale(0.98); }
+    button:disabled { background: #9ca3af; cursor: not-allowed; }
+
+    .result-box {
+      margin-top: 28px;
+      background: var(--cream);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 12px 12px 0;
+      padding: 24px;
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .result-box.show { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .result-text {
+      font-size: 1.05rem;
+      color: var(--dark);
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+
+    .loading {
+      display: none;
+      text-align: center;
+      color: var(--gray);
+      font-size: 0.9rem;
+      margin-top: 20px;
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+    .loading.show { display: block; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .history {
+      margin-top: 28px;
+    }
+    .history-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gray);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .history-item {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      color: #444;
+      margin-bottom: 6px;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .history-item:hover { border-color: var(--gold); }
+
+    .footer-note {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+    .footer-note a {
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <a class="back-link" href="scratch.html">← Back to Golf Page</a>
+
+  <div class="card">
+    <div class="badge">AI Powered</div>
+    <h1>💡 Idea Generator</h1>
+    <p class="subtitle">
+      Stuck in a rut? Tell me what kind of ideas you need and I'll generate creative, actionable suggestions just for you.
+    </p>
+
+    <div class="controls">
+      <div>
+        <label for="category">What type of ideas do you need?</label>
+        <div class="select-wrapper">
+          <select id="category">
+            <option value="business">💼 Business Ideas</option>
+            <option value="golf">⛳ Golf-Related Ideas</option>
+            <option value="date">❤️ Date Night Ideas</option>
+            <option value="side hustle">💰 Side Hustle Ideas</option>
+            <option value="weekend">🌤️ Weekend Activity Ideas</option>
+            <option value="gift">🎁 Gift Ideas</option>
+            <option value="content">📱 Social Media Content Ideas</option>
+            <option value="travel">✈️ Travel Ideas</option>
+            <option value="custom">✏️ Custom (describe below)</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="context">Any extra context? (optional)</label>
+        <input type="text" id="context" placeholder="e.g. low budget, for a college student, in Utah..." />
+      </div>
+
+      <div>
+        <label for="count">How many ideas?</label>
+        <div class="select-wrapper">
+          <select id="count">
+            <option value="3">3 ideas</option>
+            <option value="5" selected>5 ideas</option>
+            <option value="7">7 ideas</option>
+            <option value="10">10 ideas</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <button id="generateBtn" onclick="generateIdeas()">✨ Generate Ideas</button>
+
+    <div class="loading" id="loading">Thinking up great ideas for you...</div>
+
+    <div class="result-box" id="resultBox">
+      <div class="result-label">Your Ideas</div>
+      <div class="result-text" id="resultText"></div>
+    </div>
+
+    <div class="history" id="historySection" style="display:none;">
+      <div class="history-title">Previous Ideas (click to view)</div>
+      <div id="historyList"></div>
+    </div>
+
+    <div class="footer-note">
+      Powered by Claude AI &nbsp;|&nbsp; <a href="index.html">Lincoln's Portfolio</a>
+    </div>
+  </div>
+
+  <script>
+    const history = [];
+
+    async function generateIdeas() {
+      const category = document.getElementById('category').value;
+      const context = document.getElementById('context').value.trim();
+      const count = document.getElementById('count').value;
+      const btn = document.getElementById('generateBtn');
+      const loading = document.getElementById('loading');
+      const resultBox = document.getElementById('resultBox');
+      const resultText = document.getElementById('resultText');
+
+      const prompt = `Generate exactly ${count} creative and specific ${category} ideas.
+${context ? `Additional context: ${context}` : ''}
+Format each idea as a numbered list. For each idea, give it a short bold title (using ** **) followed by a colon and a 1-2 sentence description. Make the ideas practical, interesting, and actionable. Do not add any intro or outro text — just the numbered list.`;
+
+      btn.disabled = true;
+      loading.classList.add('show');
+      resultBox.classList.remove('show');
+
+      try {
+        const response = await fetch("https://api.anthropic.com/v1/messages", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            model: "claude-sonnet-4-6",
+            max_tokens: 1000,
+            messages: [{ role: "user", content: prompt }]
+          })
+        });
+
+        const data = await response.json();
+        const raw = data.content[0].text;
+
+        // Format bold text
+        const formatted = raw.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+        resultText.innerHTML = formatted;
+        resultBox.classList.add('show');
+
+        // Save to history
+        const label = `${count} ${category} ideas${context ? ' — ' + context : ''}`;
+        history.unshift({ label, text: formatted });
+        if (history.length > 5) history.pop();
+        renderHistory();
+
+      } catch (err) {
+        resultText.innerHTML = 'Something went wrong. Please try again.';
+        resultBox.classList.add('show');
+      }
+
+      btn.disabled = false;
+      loading.classList.remove('show');
+    }
+
+    function renderHistory() {
+      const section = document.getElementById('historySection');
+      const list = document.getElementById('historyList');
+      if (history.length === 0) { section.style.display = 'none'; return; }
+      section.style.display = 'block';
+      list.innerHTML = history.map((item, i) =>
+        `<div class="history-item" onclick="showHistory(${i})">📋 ${item.label}</div>`
+      ).join('');
+    }
+
+    function showHistory(index) {
+      const resultBox = document.getElementById('resultBox');
+      const resultText = document.getElementById('resultText');
+      resultText.innerHTML = history[index].text;
+      resultBox.classList.add('show');
+      resultBox.scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
